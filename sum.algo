@@ -1,0 +1,30 @@
+//ALGORITHM off sum distinct elements
+
+Function SumDistinctElements(set1: array, set2: array) : integer;
+    sum ← 0
+    For i ← 0 to Length(set1) - 1 Do
+        isDistinct ← true
+        For j ← 0 to Length(set2) - 1 Do
+        If set1[i] = set2[j] Then
+                isDistinct ← false
+                Break
+            End If
+        End For
+        If isDistinct Then
+            sum ← sum + set1[i]
+        End If
+    End For
+    For i ← 0 to Length(set2) - 1 Do
+        isDistinct ← true
+        For j ← 0 to Length(set1) - 1 Do
+            If set2[i] = set1[j] Then
+                isDistinct ← false
+                Break
+            End If
+        End For
+        If isDistinct Then
+            sum ← sum + set2[i]
+        End If
+    End For
+    Return sum
+End Function

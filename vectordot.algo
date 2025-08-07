@@ -1,0 +1,12 @@
+Procedure DotProduct (V1: array,V2: array,n: integer,ps: integer //Out result);
+ps ← 0
+    For i ← 0 to n - 1 Do
+        ps ← ps + (v1[i] * v2[i])
+    End For
+    Return ps;
+End Procedure
+Function AreVectorsOrthogonal(v1: array, v2: array, n: integer) : boolean
+    product ← 0
+    DotProduct(v1, v2, n, product)  
+    Return product = 0
+End Function
